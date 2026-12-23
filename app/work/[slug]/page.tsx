@@ -14,6 +14,8 @@ type CaseStudy = {
   limitations: string[];
   repository: string;
   repositoryUrl: string;
+  relatedRepository?: string;
+  relatedRepositoryUrl?: string;
 };
 
 const studies: Record<string, CaseStudy> = {
@@ -194,7 +196,7 @@ const studies: Record<string, CaseStudy> = {
       "Health IDs and consent-based record access, with audited emergency break-glass access.",
       "Clinical workflows for visits, prescriptions, laboratory results, referrals and radiology.",
       "Facility billing, Paystack payment flows, wallet ledger and withdrawal workflows.",
-      "FHIR R4 interfaces and a Health Switch integration concept for cross-system exchange."
+      "FHIR R4 interfaces and a standalone Health Switch service for consent-aware record exchange, FHIR R4 and HL7 v2 adapters, e-prescription routing, referrals, laboratory workflows and offline clinic operations."
     ],
     decisions: [
       "Make patient consent and facility context central to record access.",
@@ -213,7 +215,9 @@ const studies: Record<string, CaseStudy> = {
       "Clinical safety, privacy, security and interoperability require independent review before real patient use."
     ],
     repository: "QOlapade/healthplus",
-    repositoryUrl: "https://github.com/QOlapade/healthplus"
+    repositoryUrl: "https://github.com/QOlapade/healthplus",
+    relatedRepository: "QOlapade/healthplus-switch",
+    relatedRepositoryUrl: "https://github.com/QOlapade/healthplus-switch"
   }
 };
 
@@ -241,7 +245,7 @@ export default async function CaseStudyPage({
         <p className="case-category">{study.category}</p>
         <h1>{study.name}</h1>
         <p className="case-summary">{study.summary}</p>
-        <div className="case-meta"><span>{study.status}</span><a href={study.repositoryUrl} target="_blank" rel="noreferrer">View source repository ↗</a></div>
+        <div className="case-meta"><span>{study.status}</span><a href={study.repositoryUrl} target="_blank" rel="noreferrer">View source repository ↗</a>{study.relatedRepositoryUrl && <a href={study.relatedRepositoryUrl} target="_blank" rel="noreferrer">Related system: {study.relatedRepository} ↗</a>}</div>
       </section>
       <section className="case-content">
         <article className="case-section">
