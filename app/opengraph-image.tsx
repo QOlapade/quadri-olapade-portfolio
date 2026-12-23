@@ -19,7 +19,7 @@ export default function OpengraphImage() {
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 76, lineHeight: 1.05, fontWeight: 600 }}>I build systems that make</div>
-          <div style={{ fontSize: 76, lineHeight: 1.05, fontWeight: 600 }}><span style={{ color: "#83b3ff" }}>complex</span>&nbsp;problems solvable.</div>
+          <div style={{ display: "flex", fontSize: 76, lineHeight: 1.05, fontWeight: 600 }}><span style={{ color: "#83b3ff" }}>complex</span><span style={{ marginLeft: 20 }}>problems solvable.</span></div>
         </div>
         <div style={{ fontSize: 22, color: "#9aa8bb", letterSpacing: 2 }}>AGRICULTURE · FOOD · HEALTHCARE · INFRASTRUCTURE · APPLIED AI</div>
       </div>
