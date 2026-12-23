@@ -129,7 +129,14 @@ const studies: Record<string, CaseStudy> = {
     ],
     repository: "QOlapade/ChowKart",
     repositoryUrl: "https://github.com/QOlapade/ChowKart",
-    repositoryPublic: true
+    repositoryPublic: true,
+    screenshot: {
+      src: "/projects/chowkart-planner.webp",
+      alt: "ChowKart meal and grocery planner with budget, household and planning days on the left and a market receipt with the planned meals on the right",
+      caption: "The meal and grocery planner, signed in.",
+      width: 1360,
+      height: 761
+    }
   },
   "home-intelligence-hub": {
     name: "Home Intelligence Hub",
