@@ -38,3 +38,4 @@
 .skip-link{position:fixed;left:12px;top:12px;z-index:1000;padding:12px 16px;background:#fff;color:#101722;border:2px solid var(--blue);transform:translateY(-160%);font-size:12px;font-weight:700}
 .skip-link:focus{transform:translateY(0);outline:3px solid var(--ice);outline-offset:3px}
 @media(max-width:650px){.header .brand>span:last-child{display:none}.header nav{gap:11px;font-size:9px;white-space:nowrap}}
+.project-shot{object-fit:cover;object-position:top center}.project-art.has-shot:after{background:linear-gradient(180deg,#080d1699 0,transparent 30%,transparent 70%,#080d16cc 100%)}.project-art.has-shot small,.project-art.has-shot label{color:#e8eef7}
