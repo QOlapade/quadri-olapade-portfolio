@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -17,6 +18,7 @@ type CaseStudy = {
   repositoryUrl: string;
   /** Only public repositories are linked; private ones would show visitors a GitHub "not found" page. */
   repositoryPublic?: boolean;
+  screenshot?: { src: string; alt: string; caption: string; width: number; height: number };
   relatedRepository?: string;
   relatedRepositoryUrl?: string;
 };
@@ -86,7 +88,14 @@ const studies: Record<string, CaseStudy> = {
       "Real-device testing, live payment gateway callbacks and field-pilot evidence are distinct from automated CI success."
     ],
     repository: "farmconnect-ux/cultivanode",
-    repositoryUrl: "https://github.com/farmconnect-ux/cultivanode"
+    repositoryUrl: "https://github.com/farmconnect-ux/cultivanode",
+    screenshot: {
+      src: "/projects/cultivanode-dashboard.webp",
+      alt: "CultivaNode farmer dashboard showing farm weather, tasks that need attention and farm totals",
+      caption: "The farmer dashboard, shown with a demo account.",
+      width: 1600,
+      height: 1000
+    }
   },
   "chowkart": {
     name: "ChowKart",
@@ -120,7 +129,14 @@ const studies: Record<string, CaseStudy> = {
     ],
     repository: "QOlapade/ChowKart",
     repositoryUrl: "https://github.com/QOlapade/ChowKart",
-    repositoryPublic: true
+    repositoryPublic: true,
+    screenshot: {
+      src: "/projects/chowkart-planner.webp",
+      alt: "ChowKart meal and grocery planner with budget, household and planning days on the left and a market receipt with the planned meals on the right",
+      caption: "The meal and grocery planner, signed in.",
+      width: 1360,
+      height: 761
+    }
   },
   "home-intelligence-hub": {
     name: "Home Intelligence Hub",
@@ -268,6 +284,12 @@ export default async function CaseStudyPage({
         <p className="case-summary">{study.summary}</p>
         <div className="case-meta"><span>{study.status}</span>{study.repositoryPublic ? <a href={study.repositoryUrl} target="_blank" rel="noreferrer">View source repository ↗</a> : <span className="case-private">Source code in a private repository</span>}</div>
       </section>
+      {study.screenshot && (
+        <figure className="case-shot">
+          <Image src={study.screenshot.src} alt={study.screenshot.alt} width={study.screenshot.width} height={study.screenshot.height} sizes="(max-width: 1120px) 90vw, 1000px" />
+          <figcaption>{study.screenshot.caption}</figcaption>
+        </figure>
+      )}
       <section className="case-content">
         <article className="case-section">
           <p className="case-index">01 / THE CHALLENGE</p>
