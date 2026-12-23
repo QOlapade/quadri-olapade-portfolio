@@ -34,3 +34,7 @@
 .case-footer a{color:#c7d5e8}
 .project-body>a{display:inline-block;border-bottom:1px solid var(--blue);padding-bottom:6px}
 @media(max-width:760px){.case-header{height:66px;padding:0 6vw}.case-brand span{display:none}.case-hero{padding:70px 7vw 55px}.case-category{margin-top:35px}.case-meta{align-items:flex-start;flex-direction:column}.case-content{padding:15px 7vw 65px}.case-section{grid-template-columns:1fr;gap:18px;padding:38px 0}.case-section h2{margin-bottom:14px}.case-contact{padding:58px 7vw}.case-footer{padding:22px 7vw;flex-direction:column;gap:12px}}
+
+.skip-link{position:fixed;left:12px;top:12px;z-index:1000;padding:12px 16px;background:#fff;color:#101722;border:2px solid var(--blue);transform:translateY(-160%);font-size:12px;font-weight:700}
+.skip-link:focus{transform:translateY(0);outline:3px solid var(--ice);outline-offset:3px}
+@media(max-width:650px){.header .brand>span:last-child{display:none}.header nav{gap:11px;font-size:9px;white-space:nowrap}}
