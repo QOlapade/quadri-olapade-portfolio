@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -14,6 +15,8 @@ type CaseStudy = {
   limitations: string[];
   repository: string;
   repositoryUrl: string;
+  /** Only public repositories are linked; private ones would show visitors a GitHub "not found" page. */
+  repositoryPublic?: boolean;
   relatedRepository?: string;
   relatedRepositoryUrl?: string;
 };
@@ -116,7 +119,8 @@ const studies: Record<string, CaseStudy> = {
       "Recipe suitability and cultural filtering require continuing audit and stress testing against real household scenarios."
     ],
     repository: "QOlapade/ChowKart",
-    repositoryUrl: "https://github.com/QOlapade/ChowKart"
+    repositoryUrl: "https://github.com/QOlapade/ChowKart",
+    repositoryPublic: true
   },
   "home-intelligence-hub": {
     name: "Home Intelligence Hub",
@@ -225,6 +229,23 @@ export function generateStaticParams() {
   return Object.keys(studies).map((slug) => ({ slug }));
 }
 
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const study = studies[slug];
+  if (!study) return {};
+  const title = `${study.name} | Quadri Olapade`;
+  return {
+    title,
+    description: study.summary,
+    alternates: { canonical: `/work/${slug}` },
+    openGraph: { title, description: study.summary, type: "article", url: `/work/${slug}` },
+  };
+}
+
 export default async function CaseStudyPage({
   params,
 }: {
@@ -245,7 +266,7 @@ export default async function CaseStudyPage({
         <p className="case-category">{study.category}</p>
         <h1>{study.name}</h1>
         <p className="case-summary">{study.summary}</p>
-        <div className="case-meta"><span>{study.status}</span><a href={study.repositoryUrl} target="_blank" rel="noreferrer">View source repository ↗</a>{study.relatedRepositoryUrl && <a href={study.relatedRepositoryUrl} target="_blank" rel="noreferrer">Related system: {study.relatedRepository} ↗</a>}</div>
+        <div className="case-meta"><span>{study.status}</span>{study.repositoryPublic ? <a href={study.repositoryUrl} target="_blank" rel="noreferrer">View source repository ↗</a> : <span className="case-private">Source code in a private repository</span>}</div>
       </section>
       <section className="case-content">
         <article className="case-section">
@@ -278,7 +299,7 @@ export default async function CaseStudyPage({
         <h2>Let&apos;s discuss what a useful system could look like.</h2>
         <a href="mailto:quadriolapade@gmail.com?subject=Project%20or%20Partnership%20Enquiry">Start a conversation ↗</a>
       </section>
-      <footer className="case-footer"><span>© {new Date().getFullYear()} Quadri Olapade</span><a href={study.repositoryUrl} target="_blank" rel="noreferrer">{study.repository} ↗</a><Link href="/#work">Back to portfolio ↑</Link></footer>
+      <footer className="case-footer"><span>© {new Date().getFullYear()} Quadri Olapade</span>{study.repositoryPublic && <a href={study.repositoryUrl} target="_blank" rel="noreferrer">{study.repository} ↗</a>}<Link href="/#work">Back to portfolio ↑</Link></footer>
     </main>
   );
 }
