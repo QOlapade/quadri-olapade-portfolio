@@ -1,0 +1,14 @@
+"use client";
+import type { Metadata } from "next";
+import { Space_Grotesk, Inter } from "next/font/google";
+import "./globals.css";
+const space = Space_Grotesk({ subsets: ["latin"], variable: "--font-display" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-body" });
+export const metadata: Metadata = {
+  title: "Quadri Olapade | The Systems Builder",
+  description: "I design, architect and build intelligent technology systems that solve real-world problems.",
+  metadataBase: new URL("https://quadriolapade.com")
+};
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return <html lang="en"><body className={`${space.variable} ${inter.variable}`}>{children}</body></html>;
+}
