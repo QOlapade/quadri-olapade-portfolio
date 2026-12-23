@@ -235,8 +235,8 @@ export default async function CaseStudyPage({
   if (!study) notFound();
 
   return (
-    <main className="case-page">
-      <header className="case-header">
+    <main className="case-page" id="main-content">
+      <a className="skip-link" href="#main-content">Skip to content</a><header className="case-header">
         <Link href="/" className="case-brand">QO <span> / THE SYSTEMS BUILDER</span></Link>
         <Link href="/#work" className="case-back">← All selected work</Link>
       </header>
