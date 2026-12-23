@@ -2,12 +2,12 @@
 import { motion } from "framer-motion";
 import { ArrowDownRight, ArrowUpRight, Cpu, Network, Sprout, HeartPulse, ScanLine, Layers3, Github, Linkedin, Mail } from "lucide-react";
 const projects=[
- {slug:"nexus-os",n:"NEXUS OS",c:"Autonomous systems",s:"In development",d:"An operating environment exploring coordinated agents, policy-governed execution and voice-first interaction.",m:"N",t:"blue"},
- {slug:"cultivanode",n:"CultivaNode",c:"Agricultural intelligence",s:"In development",d:"A connected agriculture platform designed to support farm operations, decision-making and market access.",m:"C",t:"sand"},
- {slug:"chowkart",n:"ChowKart",c:"Food planning systems",s:"In development",d:"A household food-planning engine connecting budgets, market prices, recipes and available stock.",m:"CK",t:"blue"},
- {slug:"home-intelligence-hub",n:"Home Intelligence Hub",c:"Intelligent infrastructure",s:"Prototype / development",d:"A home intelligence platform bringing together voice, connected devices and infrastructure monitoring.",m:"HI",t:"violet"},
- {slug:"body-measurement-system",n:"Body Measurement System",c:"Computer vision",s:"Prototype development",d:"A smartphone-based approach to clothing measurements using guided capture and scale calibration.",m:"BM",t:"sand"},
- {slug:"healthplus",n:"Healthplus+ & Health Switch",c:"Healthcare technology",s:"In development",d:"A healthcare product family exploring clinical workflows and interoperability between information systems.",m:"H+",t:"violet"}
+ {slug:"nexus-os",n:"NEXUS OS",c:"AI-native operating system",s:"In development",d:"A voice-first desktop operating system on a Linux base. A master agent hands work to specialist agents and apps, and every action passes through an independent policy engine. Working towards its first full release.",m:"N",t:"blue"},
+ {slug:"cultivanode",n:"CultivaNode",c:"Agricultural platform",s:"Preparing for pilot",d:"Web and Android apps for farmers in South-West Nigeria, in English and Yorùbá: farm maps and records, machinery and labour services, produce and input trade, weather alerts and farm advice. Market and haulage features are built and held back until a field pilot.",m:"C",t:"sand"},
+ {slug:"chowkart",n:"ChowKart",c:"Food planning",s:"In development",d:"A web app that turns a naira budget into a grocery list priced at the user's own markets and shops, with the Nigerian meals that list can cook and an AI kitchen assistant. Installable on a phone.",m:"CK",t:"blue"},
+ {slug:"home-intelligence-hub",n:"Home Intelligence Hub",c:"Smart home platform",s:"Prototype",d:"A self-hosted home platform that routes requests across cloud and local AI models and uses Home Assistant to control devices. Adds voice control, solar and battery monitoring, and home network checks, all on a home server.",m:"HI",t:"violet"},
+ {slug:"body-measurement-system",n:"Body Measurement System",c:"Computer vision",s:"Prototype",d:"A phone app that takes body measurements for clothing from guided photos. It detects body pose, fits a 3D body model and reads measurements from it. Accuracy is still being tested against tape measurements.",m:"BM",t:"sand"},
+ {slug:"healthplus",n:"Healthplus+ & Health Switch",c:"Healthcare technology",s:"Prototype",d:"A health data switch for Nigeria. Patients keep one ID across facilities and decide who sees their records, while referrals, e-prescriptions and lab results move between hospitals, clinics, labs and pharmacies. Includes an offline clinic app and USSD for basic phones.",m:"H+",t:"violet"}
 ];
 const capabilities=[
  {I:Cpu,t:"AI & intelligent systems",d:"Agent orchestration, model integration, retrieval systems and governed automation."},
